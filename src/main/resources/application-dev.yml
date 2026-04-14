@@ -1,0 +1,50 @@
+server:
+  port: 8092
+  compression:
+    enabled: true
+    min-response-size: 2KB
+    mime-types:
+      - application/json
+      - application/xml
+      - text/html
+      - text/plain
+
+logging:
+  level:
+    root: INFO
+    org.springframework: WARN
+    com.yourpackage: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+spring:
+  datasource:
+    mysql:
+      jdbc-url: jdbc:mysql://localhost:8889/PORTFOLIO?connectTimeout=5000&socketTimeout=5000
+      username: root
+      password: root
+      driver-class-name: com.mysql.cj.jdbc.Driver
+
+      hikari:
+        pool-name: PortfolioHikariCP
+        maximum-pool-size: 10
+        minimum-idle: 2
+        connection-timeout: 5000
+        idle-timeout: 30000
+        max-lifetime: 1800000
+        validation-timeout: 5000
+
+  jpa:
+    show-sql: false
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  messages:
+    basename: lang/message,lang/error
+    encoding: UTF-8
