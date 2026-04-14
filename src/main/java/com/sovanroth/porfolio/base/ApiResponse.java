@@ -1,9 +1,12 @@
 package com.sovanroth.porfolio.base;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ApiResponse<T> {
 
-    private boolean error;
-    private String message;
+    private boolean error = false;
+    private String message = "";
     private T data;
 
     public ApiResponse() {}

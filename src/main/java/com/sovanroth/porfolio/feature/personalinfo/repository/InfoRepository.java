@@ -12,9 +12,18 @@ public interface InfoRepository extends JpaRepository<InfoEntity, Integer> {
     @Query("""
                 SELECT i.firstName AS firstName,
                        i.lastName AS lastName,
-                       i.dateOfBirth AS dob,
+                       i.dateOfBirth AS dateOfBirth,
                        i.address AS address
                 FROM InfoEntity i
             """)
     List<InfoResponseProjection> findAllInfo();
+
+    @Query("""
+                SELECT i.firstName AS firstName,
+                       i.lastName AS lastName,
+                       i.dateOfBirth AS dateOfBirth,
+                       i.address AS address
+                FROM InfoEntity i WHERE i.id = :id
+            """)
+    List<InfoResponseProjection> findUserById(String id);
 }

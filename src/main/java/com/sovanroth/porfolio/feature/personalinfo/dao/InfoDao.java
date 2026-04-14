@@ -18,16 +18,13 @@ public class InfoDao {
     }
 
     public List<InfoResponseProjection> getAllUserInfo() throws Exception {
-
-        try {
-            var response = repository.findAllInfo();
-            if (!response.isEmpty()) {
-                return response;
-            }
-            throw new Exception("Get empty from DB");
-        } catch (Exception e) {
-            throw e;
-        }
-
+        return repository.findAllInfo();
     }
+
+    public List<InfoResponseProjection> getUserInfoById(String id) throws Exception {
+
+        return repository.findUserById(id);
+    }
+
+
 }

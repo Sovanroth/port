@@ -5,7 +5,7 @@ import java.time.format.DateTimeFormatter;
 
 public class AppGlobalUtil {
 
-    public static String formatDate(LocalDate date) {
-        return date == null ? null : date.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+    public static String formatDateDDMMMYYYY(LocalDate date) {
+        return date == null ? null : date.format(DateTimeFormatter.ofPattern("dd-MMM-yyyy"));
     }
 }

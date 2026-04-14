@@ -4,6 +4,7 @@ import com.sovanroth.porfolio.base.ApiResponse;
 import com.sovanroth.porfolio.feature.personalinfo.entity.InfoEntity;
 import com.sovanroth.porfolio.feature.personalinfo.services.InfoService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,12 +24,12 @@ public class PersonalController {
 
     @GetMapping("/all-personal-info")
     public ApiResponse<Map<String, Object>> getAllUserInfo() throws Exception {
+        return infoService.getAllUserInfo();
+    }
 
-        Map<String, Object> data = Map.of(
-                "status", infoService.getAllUserInfo()
-        );
-
-        return ApiResponse.success("test", data);
+    @GetMapping("/all-personal-info/{id}")
+    public ApiResponse<Map<String, Object>> getAllUserInfoById(@PathVariable String id) throws Exception {
+        return infoService.getAllUserInfoById(id);
     }
 
 }
