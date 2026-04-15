@@ -16,11 +16,8 @@ import java.util.HashMap;
 
 @Configuration
 @EnableTransactionManagement
-@EnableJpaRepositories(
-        basePackages = "com.sovanroth.porfolio.feature.personalinfo.repository",
-        entityManagerFactoryRef = "mysqlEntityManagerFactory",
-        transactionManagerRef = "mysqlTransactionManager"
-)
+@EnableJpaRepositories(basePackages = { "com.sovanroth.porfolio.feature.personalinfo.repository",
+        "com.sovanroth.porfolio.feature.workinfo.repository" }, entityManagerFactoryRef = "mysqlEntityManagerFactory", transactionManagerRef = "mysqlTransactionManager")
 public class MySQLConfig {
 
     @Primary
@@ -35,17 +32,17 @@ public class MySQLConfig {
     public LocalContainerEntityManagerFactoryBean entityManagerFactory(
             @Qualifier("mysqlDataSource") DataSource dataSource) {
 
-        LocalContainerEntityManagerFactoryBean em =
-                new LocalContainerEntityManagerFactoryBean();
+        LocalContainerEntityManagerFactoryBean em = new LocalContainerEntityManagerFactoryBean();
 
         em.setDataSource(dataSource);
-        em.setPackagesToScan("com.sovanroth.porfolio.feature.personalinfo.entity");
+        em.setPackagesToScan("com.sovanroth.porfolio.feature.personalinfo.entity",
+                "com.sovanroth.porfolio.feature.workinfo.entity");
 
         HibernateJpaVendorAdapter vendorAdapter = new HibernateJpaVendorAdapter();
         em.setJpaVendorAdapter(vendorAdapter);
 
         HashMap<String, Object> properties = new HashMap<>();
-        properties.put("hibernate.hbm2ddl.auto", "none");
+        properties.put("hibernate.hbm2ddl.auto", "update");
         em.setJpaPropertyMap(properties);
 
         return em;

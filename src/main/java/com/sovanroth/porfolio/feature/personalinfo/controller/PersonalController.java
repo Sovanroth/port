@@ -18,7 +18,7 @@ public class PersonalController {
 
     private final InfoService infoService;
 
-    public PersonalController (InfoService infoService) {
+    public PersonalController(InfoService infoService) {
         this.infoService = infoService;
     }
 

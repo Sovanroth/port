@@ -3,8 +3,6 @@ package com.sovanroth.porfolio.feature.personalinfo.services;
 import com.sovanroth.porfolio.base.ApiResponse;
 import com.sovanroth.porfolio.feature.personalinfo.dao.InfoDao;
 import com.sovanroth.porfolio.feature.personalinfo.dtos.InfoResponse.InfoResponse;
-import com.sovanroth.porfolio.feature.personalinfo.entity.InfoEntity;
-import com.sovanroth.porfolio.feature.personalinfo.projection.InfoResponseProjection;
 import com.sovanroth.porfolio.util.AppGlobalUtil;
 import org.springframework.stereotype.Service;
 
@@ -23,9 +21,8 @@ public class InfoServiceImp implements InfoService {
     public ApiResponse<Map<String, Object>> getAllUserInfo() throws Exception {
         var responseFromDB = infoDao.getAllUserInfo();
 
-        if (responseFromDB == null || responseFromDB.isEmpty()) {
+        if (responseFromDB == null || responseFromDB.isEmpty())
             return ApiResponse.error("Cannot get info of all user");
-        }
 
         var response = responseFromDB.stream()
                 .map(info -> new InfoResponse(
@@ -47,9 +44,8 @@ public class InfoServiceImp implements InfoService {
 
         var responseFromDb = infoDao.getUserInfoById(id);
 
-        if (responseFromDb == null || responseFromDb.isEmpty()) {
+        if (responseFromDb == null || responseFromDb.isEmpty())
             return ApiResponse.error("Cannot found info with user id " + id);
-        }
 
         var response = responseFromDb.stream()
                 .map(info -> new InfoResponse(

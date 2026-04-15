@@ -1,10 +1,8 @@
 package com.sovanroth.porfolio.feature.personalinfo.dao;
 
-import com.sovanroth.porfolio.feature.personalinfo.entity.InfoEntity;
 import com.sovanroth.porfolio.feature.personalinfo.projection.InfoResponseProjection;
 import com.sovanroth.porfolio.feature.personalinfo.repository.InfoRepository;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 
@@ -25,6 +23,5 @@ public class InfoDao {
 
         return repository.findUserById(id);
     }
-
 
 }
